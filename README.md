@@ -4,6 +4,10 @@ A multi-user task manager. Users register, log in, and manage their own tasks fr
 
 **Stack:** React 19 (Vite) · Node.js + Express 5 · MongoDB (Mongoose) · JWT
 
+**Live app:** https://vineesh-taskflow.vercel.app · **API:** https://vineesh-taskflow-api.onrender.com/api/health
+
+The API runs on a free plan and sleeps when idle, so the first request can take up to a minute.
+
 ![Dashboard](docs/screenshots/03-dashboard.png)
 
 ## Features
@@ -114,12 +118,10 @@ The JWT is kept in `localStorage` because the frontend and API are on different 
 
 ## Deployment
 
-1. **MongoDB Atlas:** create a free cluster and a database user, and allow network access from Render. Copy the connection string and add the database name `taskflow`.
-2. **Render (backend):** New > Blueprint, then select this repository. [render.yaml](render.yaml) holds the settings. Enter `MONGODB_URI`, and set `CLIENT_URL` to the Vercel URL.
+1. **MongoDB Atlas:** create a free cluster and a database user, and allow Render's outbound IP ranges (listed under Connect on the Render service). Copy the connection string and add the database name `taskflow`.
+2. **Render (backend):** New > Blueprint, then select this repository. [render.yaml](render.yaml) holds the settings. Enter `MONGODB_URI`, and set `CLIENT_URL` to the Vercel URL. To set it up by hand instead, create a Web Service with the root directory `backend`, build command `npm ci`, start command `npm start` and the same variables.
 3. **Vercel (frontend):** import this repository, set the root directory to `frontend`, and add `VITE_API_URL=https://<render-service>.onrender.com/api`.
 4. If the Vercel URL differs from what you entered in step 2, update `CLIENT_URL` on Render.
-
-Render's free plan sleeps when idle, so the first request can take up to a minute.
 
 ## Screenshots
 
